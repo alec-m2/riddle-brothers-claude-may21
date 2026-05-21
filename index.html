@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riddle Brothers Roofing & Construction | Rowlett, TX</title>
+
+  <style>
+    /* =====================================================
+       FONTS
+    ===================================================== */
+    @font-face {
+      font-family: 'TTFirsNeue';
+      src: url('Brand/Fonts/TT Firs Neue (for Titles)/TT Firs Neue Trial Black.ttf') format('truetype');
+      font-weight: 900; font-display: swap;
+    }
+    @font-face {
+      font-family: 'TTFirsNeue';
+      src: url('Brand/Fonts/TT Firs Neue (for Titles)/TT Firs Neue Trial Bold.ttf') format('truetype');
+      font-weight: 700; font-display: swap;
+    }
+    @font-face {
+      font-family: 'TTFirsNeue';
+      src: url('Brand/Fonts/TT Firs Neue (for Titles)/TT Firs Neue Trial Medium.ttf') format('truetype');
+      font-weight: 500; font-display: swap;
+    }
+    @font-face {
+      font-family: 'OpenSauceOne';
+      src: url('Brand/Fonts/Open Sauce (for Body)/OpenSauceOne-Regular.ttf') format('truetype');
+      font-weight: 400; font-display: swap;
+    }
+    @font-face {
+      font-family: 'OpenSauceOne';
+      src: url('Brand/Fonts/Open Sauce (for Body)/OpenSauceOne-Medium.ttf') format('truetype');
+      font-weight: 500; font-display: swap;
+    }
+    @font-face {
+      font-family: 'OpenSauceOne';
+      src: url('Brand/Fonts/Open Sauce (for Body)/OpenSauceOne-SemiBold.ttf') format('truetype');
+      font-weight: 600; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Montserrat';
+      src: url('Brand/Fonts/Montserrat (for Headings)/static/Montserrat-Regular.ttf') format('truetype');
+      font-weight: 400; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Montserrat';
+      src: url('Brand/Fonts/Montserrat (for Headings)/static/Montserrat-SemiBold.ttf') format('truetype');
+      font-weight: 600; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Montserrat';
+      src: url('Brand/Fonts/Montserrat (for Headings)/static/Montserrat-Bold.ttf') format('truetype');
+      font-weight: 700; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Montserrat';
+      src: url('Brand/Fonts/Montserrat (for Headings)/static/Montserrat-ExtraBold.ttf') format('truetype');
+      font-weight: 800; font-display: swap;
+    }
+
+    /* =====================================================
+       VARIABLES
+    ===================================================== */
+    :root {
+      --red:         #C41211;
+      --red-dark:    #A50F0E;
+      --teal:        #2A3F44;
+      --teal-dark:   #1E2F33;
+      --ink:         #1C1C1C;
+      --gray:        #6B7280;
+      --gray-light:  #F7F6F3;
+      --border:      #E5E4DF;
+      --white:       #FFFFFF;
+
+      --font-display: 'TTFirsNeue', Georgia, serif;
+      --font-head:    'Montserrat', system-ui, sans-serif;
+      --font-body:    'OpenSauceOne', system-ui, sans-serif;
+
+      --max:    1200px;
+      --sv:     100px;  /* section vertical padding */
+      --sv-sm:  64px;
+      --r:      8px;
+      --r-lg:   16px;
+      --shadow: 0 2px 16px rgba(0,0,0,0.07);
+      --shadow-up: 0 8px 32px rgba(0,0,0,0.13);
+      --ease:   0.25s ease;
+    }
+
+    /* =====================================================
+       RESET & BASE
+    ===================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+    img  { display: block; max-width: 100%; height: auto; }
+    a    { color: inherit; text-decoration: none; }
+    ul   { list-style: none; }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ---- shared text atoms ---- */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 14px;
+    }
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+    .eyebrow.light { color: rgba(255,255,255,.55); }
+    .eyebrow.light::before { background: rgba(255,255,255,.35); }
+
+    .display-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      line-height: 1.08;
+      color: var(--ink);
+    }
+    .display-title.on-dark { color: var(--white); }
+
+    /* ---- buttons ---- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--r);
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: .02em;
+      cursor: pointer;
+      transition: all var(--ease);
+      border: 2px solid transparent;
+    }
+    .btn-red {
+      background: var(--red);
+      color: var(--white);
+      border-color: var(--red);
+    }
+    .btn-red:hover {
+      background: var(--red-dark);
+      border-color: var(--red-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(196,18,17,.28);
+    }
+    .btn-outline-white {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255,255,255,.55);
+    }
+    .btn-outline-white:hover {
+      background: rgba(255,255,255,.1);
+      border-color: var(--white);
+    }
+    .btn-outline-teal {
+      background: transparent;
+      color: var(--teal);
+      border-color: var(--teal);
+    }
+    .btn-outline-teal:hover {
+      background: var(--teal);
+      color: var(--white);
+    }
+    .btn-lg { padding: 17px 36px; font-size: 15px; }
+
+    /* star strip helper */
+    .stars { display: flex; gap: 3px; }
+    .stars svg { width: 15px; height: 15px; fill: #F59E0B; }
+
+
+    /* =====================================================
+       NAVIGATION
+    ===================================================== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow var(--ease);
+    }
+    .nav.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,.09); }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 24px;
+    }
+    .nav-logo img { height: 46px; width: auto; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex: 1;
+      justify-content: center;
+    }
+    .nav-links a {
+      padding: 8px 13px;
+      font-family: var(--font-head);
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--ink);
+      border-radius: 6px;
+      transition: all var(--ease);
+    }
+    .nav-links a:hover { color: var(--red); background: rgba(196,18,17,.05); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .nav-phone {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--teal);
+      transition: color var(--ease);
+    }
+    .nav-phone:hover { color: var(--red); }
+    .nav-phone svg { width: 13px; height: 13px; stroke: var(--red); stroke-width: 2; fill: none; }
+
+    /* mobile hamburger */
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      background: none;
+      border: none;
+    }
+    .nav-burger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: all var(--ease);
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 28px 24px;
+      gap: 4px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      padding: 10px 0;
+      font-family: var(--font-head);
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-menu a:last-child { border: none; }
+    .mobile-menu .btn { margin-top: 12px; justify-content: center; }
+
+
+    /* =====================================================
+       HERO
+    ===================================================== */
+    .hero {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('Photography/Finished Roofs/Great Roof Photo.JPG');
+      background-size: cover;
+      background-position: center 35%;
+      z-index: 0;
+      transform: scale(1.04);
+      transition: transform 7s ease;
+    }
+    .hero-bg.loaded { transform: scale(1); }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        108deg,
+        rgba(42,63,68,.93) 0%,
+        rgba(42,63,68,.80) 38%,
+        rgba(42,63,68,.40) 68%,
+        rgba(42,63,68,.10) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 620px;
+      padding: 96px 0 80px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(255,255,255,.11);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 100px;
+      padding: 7px 18px;
+      font-family: var(--font-head);
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.88);
+      margin-bottom: 28px;
+    }
+    .hero-pill-dot {
+      width: 6px; height: 6px;
+      background: var(--red);
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: .6; transform: scale(.8); }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(40px, 5.2vw, 68px);
+      line-height: 1.06;
+      color: var(--white);
+      margin-bottom: 22px;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: #E86C6B; /* slightly lighter red so it doesn't disappear on dark */
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      line-height: 1.72;
+      color: rgba(255,255,255,.80);
+      margin-bottom: 36px;
+      max-width: 500px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 44px;
+    }
+    .hero-ctas .btn { font-size: 14.5px; padding: 15px 30px; }
+
+    .hero-proof {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .hero-proof-text {
+      font-family: var(--font-head);
+      font-weight: 600;
+      font-size: 13px;
+      color: rgba(255,255,255,.75);
+    }
+    .hero-proof-sep {
+      width: 1px; height: 18px;
+      background: rgba(255,255,255,.25);
+    }
+
+
+    /* =====================================================
+       STATS BAR
+    ===================================================== */
+    .stats-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .stat-item {
+      padding: 36px 24px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 52px;
+      line-height: 1;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+    .stat-num .suf {
+      font-size: 28px;
+      color: var(--red);
+      margin-left: 2px;
+    }
+    .stat-label {
+      font-family: var(--font-head);
+      font-weight: 600;
+      font-size: 11.5px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+
+    /* =====================================================
+       DIFFERENTIATOR — "We'll Tell You If You're Fine"
+    ===================================================== */
+    .diff {
+      padding: var(--sv) 0;
+      background: var(--white);
+    }
+    .diff-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .diff-title { font-size: clamp(30px, 3.2vw, 46px); margin-bottom: 18px; }
+    .diff-body {
+      font-size: 17px;
+      line-height: 1.76;
+      color: #484848;
+      margin-bottom: 28px;
+    }
+    .diff-features {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-bottom: 36px;
+    }
+    .diff-feat {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .diff-feat-dot {
+      width: 22px; height: 22px;
+      background: rgba(196,18,17,.1);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .diff-feat-dot svg { width: 10px; height: 10px; stroke: var(--red); stroke-width: 2.5; fill: none; }
+
+    .diff-photo-wrap {
+      position: relative;
+      border-radius: var(--r-lg);
+      overflow: visible;
+    }
+    .diff-photo-wrap img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-up);
+    }
+    .diff-badge {
+      position: absolute;
+      bottom: -20px;
+      left: 28px;
+      background: var(--white);
+      border-radius: var(--r);
+      padding: 16px 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,.14);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid var(--border);
+    }
+    .diff-badge-icon {
+      width: 40px; height: 40px;
+      background: rgba(42,63,68,.07);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .diff-badge-icon svg { width: 18px; height: 18px; stroke: var(--teal); stroke-width: 2; fill: none; }
+    .diff-badge-label {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--ink);
+      margin-bottom: 1px;
+    }
+    .diff-badge-sub { font-size: 11px; color: var(--gray); }
+
+
+    /* =====================================================
+       ESTIMATE PLACEHOLDER
+    ===================================================== */
+    .estimate {
+      padding: var(--sv-sm) 0;
+      background: var(--gray-light);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .estimate-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .estimate-title { font-size: clamp(28px, 2.8vw, 40px); margin-bottom: 14px; }
+    .estimate-body {
+      font-size: 16px;
+      line-height: 1.72;
+      color: #555;
+      margin-bottom: 22px;
+    }
+    .estimate-perks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .estimate-perk {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-family: var(--font-head);
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--teal);
+    }
+    .estimate-perk svg { width: 11px; height: 11px; stroke: var(--red); stroke-width: 2.5; fill: none; }
+
+    .estimate-card {
+      background: var(--white);
+      border-radius: var(--r-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .estimate-card-top {
+      padding: 28px 32px 24px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .estimate-card-top::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--red);
+    }
+    .estimate-card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+    .estimate-card-badge .cs-pill {
+      background: rgba(196,18,17,.1);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 9px;
+    }
+    .estimate-card-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 26px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .estimate-card-sub { font-size: 13px; color: var(--gray); }
+
+    .estimate-form-mock {
+      padding: 24px 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+    .estimate-form-mock::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,.85) 60%, rgba(255,255,255,.97) 100%);
+      pointer-events: none;
+    }
+    .mock-field {
+      height: 42px;
+      background: var(--gray-light);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      font-size: 13px;
+      color: #aaa;
+      font-family: var(--font-body);
+    }
+    .mock-btn {
+      height: 46px;
+      background: var(--gray);
+      border-radius: var(--r);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--white);
+      opacity: .4;
+      margin-top: 4px;
+    }
+    .estimate-coming-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 8px 20px;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      box-shadow: var(--shadow);
+      white-space: nowrap;
+    }
+
+
+    /* =====================================================
+       SERVICES
+    ===================================================== */
+    .services { padding: var(--sv) 0; }
+
+    .services-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+    .services-title { font-size: clamp(30px, 3.2vw, 46px); max-width: 480px; }
+    .services-sub {
+      font-size: 15px;
+      color: var(--gray);
+      max-width: 320px;
+      text-align: right;
+      line-height: 1.65;
+      padding-bottom: 6px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .svc-card {
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: all var(--ease);
+    }
+    .svc-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-up);
+    }
+    .svc-card-img {
+      height: 196px;
+      overflow: hidden;
+      position: relative;
+    }
+    .svc-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .45s ease;
+    }
+    .svc-card:hover .svc-card-img img { transform: scale(1.06); }
+
+    .svc-card-body { padding: 22px 24px 24px; flex: 1; display: flex; flex-direction: column; }
+    .svc-card-title {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--ink);
+      margin-bottom: 7px;
+    }
+    .svc-card-desc {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--gray);
+      flex: 1;
+      margin-bottom: 16px;
+    }
+    .svc-card-link {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--red);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: gap var(--ease);
+    }
+    .svc-card-link:hover { gap: 9px; }
+    .svc-card-link svg { width: 13px; height: 13px; stroke: var(--red); stroke-width: 2.5; fill: none; }
+
+    /* 6th card — CTA card */
+    .svc-card-cta {
+      background: var(--teal);
+      border-color: var(--teal);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 36px 32px;
+      transition: all var(--ease);
+      min-height: 260px;
+    }
+    .svc-card-cta:hover { background: var(--teal-dark); transform: translateY(-5px); }
+    .svc-card-cta .svc-cta-label {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.55);
+      margin-bottom: 12px;
+    }
+    .svc-card-cta .svc-cta-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 26px;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 22px;
+    }
+    .svc-card-cta .btn {
+      font-size: 13px;
+      padding: 11px 20px;
+    }
+
+
+    /* =====================================================
+       PROMISE — 3 PILLARS
+    ===================================================== */
+    .promise {
+      padding: var(--sv) 0;
+      background: var(--teal);
+    }
+    .promise-hdr {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+    .promise-hdr .eyebrow { justify-content: center; }
+    .promise-title { font-size: clamp(30px, 3.2vw, 46px); }
+
+    .promise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: rgba(255,255,255,.08);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+    }
+    .promise-item {
+      background: var(--teal);
+      padding: 48px 36px;
+      position: relative;
+      transition: background var(--ease);
+    }
+    .promise-item:hover { background: rgba(255,255,255,.04); }
+
+    .promise-num {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 80px;
+      line-height: 1;
+      color: rgba(255,255,255,.05);
+      position: absolute;
+      top: 20px;
+      right: 24px;
+    }
+    .promise-icon {
+      width: 48px; height: 48px;
+      background: rgba(196,18,17,.18);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .promise-icon svg { width: 22px; height: 22px; stroke: #E86C6B; stroke-width: 2; fill: none; }
+
+    .promise-item-title {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .promise-item-body {
+      font-size: 15px;
+      line-height: 1.72;
+      color: rgba(255,255,255,.62);
+    }
+
+
+    /* =====================================================
+       REVIEWS
+    ===================================================== */
+    .reviews {
+      padding: var(--sv) 0;
+      background: var(--gray-light);
+    }
+    .reviews-hdr { text-align: center; margin-bottom: 10px; }
+    .reviews-title { font-size: clamp(28px, 3vw, 42px); }
+
+    .reviews-rating {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 48px;
+    }
+    .reviews-meta {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .reviews-meta span { font-weight: 400; color: var(--gray); }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .review-card {
+      background: var(--white);
+      border-radius: var(--r-lg);
+      padding: 30px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: all var(--ease);
+    }
+    .review-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-up); }
+
+    .review-quote-mark {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 48px;
+      line-height: .8;
+      color: var(--red);
+      opacity: .7;
+    }
+    .review-text {
+      font-size: 15px;
+      line-height: 1.76;
+      color: #454545;
+      flex: 1;
+    }
+    .review-footer {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .review-author-name {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .review-author-loc { font-size: 12px; color: var(--gray); margin-top: 1px; }
+
+    .reviews-bottom {
+      margin-top: 36px;
+      text-align: center;
+    }
+    .reviews-google-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-head);
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--gray);
+      transition: color var(--ease);
+    }
+    .reviews-google-link:hover { color: var(--ink); }
+    .reviews-google-link svg { width: 16px; height: 16px; fill: #4285F4; }
+
+
+    /* =====================================================
+       COMMUNITY — Sponsorships & Memberships
+    ===================================================== */
+    .community { padding: var(--sv) 0; background: var(--white); }
+    .community-hdr { text-align: center; margin-bottom: 52px; }
+    .community-title { font-size: clamp(26px, 2.8vw, 40px); margin-bottom: 10px; }
+    .community-sub {
+      font-size: 16px;
+      color: var(--gray);
+      max-width: 460px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+
+    .community-divider {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 28px;
+    }
+    .community-divider::before, .community-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .community-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      flex-wrap: wrap;
+      margin-bottom: 52px;
+    }
+    .community-logo {
+      height: 54px;
+      width: auto;
+      object-fit: contain;
+      opacity: .65;
+      filter: grayscale(20%);
+      transition: all var(--ease);
+    }
+    .community-logo:hover { opacity: 1; filter: grayscale(0%); }
+
+    .badges-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .badge-img {
+      height: 68px;
+      width: auto;
+      object-fit: contain;
+      opacity: .75;
+      transition: opacity var(--ease);
+    }
+    .badge-img:hover { opacity: 1; }
+
+
+    /* =====================================================
+       PROJECT SPOTLIGHT
+    ===================================================== */
+    .spotlight {
+      padding: var(--sv) 0;
+      background: var(--gray-light);
+    }
+    .spotlight-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+    .spotlight-photo-wrap {
+      position: relative;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+    }
+    .spotlight-photo-wrap img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+    }
+    .spotlight-photo-label {
+      position: absolute;
+      top: 16px; left: 16px;
+      background: var(--teal);
+      color: var(--white);
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 10.5px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 5px;
+    }
+
+    .spotlight-steps { display: flex; flex-direction: column; gap: 0; }
+    .spotlight-step {
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .spotlight-step:first-child { padding-top: 8px; }
+    .spotlight-step:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .spotlight-step-tag {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 10.5px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 6px;
+    }
+    .spotlight-step-title {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--ink);
+      margin-bottom: 7px;
+    }
+    .spotlight-step-body {
+      font-size: 15px;
+      line-height: 1.72;
+      color: #555;
+    }
+
+
+    /* =====================================================
+       FINAL CTA
+    ===================================================== */
+    .final-cta {
+      padding: 96px 0;
+      background: var(--teal);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .final-cta-truck {
+      position: absolute;
+      inset: 0;
+      background-image: url('Photography/Riddle Brothers Trucks/TWO Trucks Favorite.png');
+      background-size: cover;
+      background-position: center;
+      opacity: .09;
+    }
+    .final-cta-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .final-cta-title {
+      font-size: clamp(34px, 4vw, 54px);
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+    .final-cta-sub {
+      font-size: 17px;
+      color: rgba(255,255,255,.70);
+      line-height: 1.72;
+      margin-bottom: 36px;
+    }
+    .final-cta-btns {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .final-cta-phone {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 14px;
+      color: rgba(255,255,255,.6);
+    }
+    .final-cta-phone svg { width: 13px; height: 13px; stroke: var(--red); stroke-width: 2; fill: none; opacity: .9; }
+
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+    .footer {
+      background: #111A1C;
+      padding: 72px 0 0;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
+      gap: 48px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .footer-logo { height: 48px; width: auto; margin-bottom: 18px; filter: brightness(0) invert(1); opacity: .88; }
+    .footer-desc { font-size: 14px; line-height: 1.72; color: rgba(255,255,255,.48); margin-bottom: 22px; }
+    .footer-social { display: flex; gap: 8px; }
+    .footer-social a {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,.07);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--ease);
+    }
+    .footer-social a:hover { background: var(--red); }
+    .footer-social svg { width: 15px; height: 15px; fill: rgba(255,255,255,.65); }
+
+    .footer-col-title {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.35);
+      margin-bottom: 18px;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 9px; }
+    .footer-col a { font-size: 13.5px; color: rgba(255,255,255,.55); transition: color var(--ease); }
+    .footer-col a:hover { color: var(--white); }
+
+    .footer-contact-row {
+      display: flex;
+      gap: 10px;
+      font-size: 13.5px;
+      color: rgba(255,255,255,.55);
+      margin-bottom: 9px;
+      line-height: 1.5;
+    }
+    .footer-contact-row svg { width: 13px; height: 13px; stroke: var(--red); stroke-width: 2; fill: none; flex-shrink: 0; margin-top: 2px; }
+
+    .footer-bottom {
+      padding: 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,.28); }
+    .footer-legal { display: flex; gap: 20px; }
+    .footer-legal a { font-size: 12px; color: rgba(255,255,255,.28); transition: color var(--ease); }
+    .footer-legal a:hover { color: rgba(255,255,255,.6); }
+
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+    @media (max-width: 1024px) {
+      .diff-inner     { gap: 48px; }
+      .services-grid  { grid-template-columns: repeat(2, 1fr); }
+      .footer-top     { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 768px) {
+      :root { --sv: 64px; --sv-sm: 44px; }
+      .nav-links  { display: none; }
+      .nav-phone  { display: none; }
+      .nav-burger { display: flex; }
+
+      .hero           { min-height: 78vh; }
+      .stats-grid     { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+
+      .diff-inner     { grid-template-columns: 1fr; }
+      .diff-photo-wrap { order: -1; }
+      .diff-photo-wrap img { height: 320px; }
+      .diff-badge     { bottom: 16px; left: 16px; }
+
+      .estimate-inner { grid-template-columns: 1fr; }
+      .services-grid  { grid-template-columns: 1fr; }
+      .services-header { flex-direction: column; align-items: flex-start; }
+      .services-sub   { text-align: left; }
+      .promise-grid   { grid-template-columns: 1fr; }
+      .reviews-grid   { grid-template-columns: 1fr; }
+      .spotlight-inner { grid-template-columns: 1fr; }
+      .spotlight-photo-wrap img { height: 280px; }
+      .footer-top     { grid-template-columns: 1fr; }
+      .footer-bottom  { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       NAVIGATION
+  ========================================================= -->
+  <header class="nav" id="site-nav">
+    <div class="wrap">
+      <div class="nav-inner">
+
+        <a href="/" class="nav-logo">
+          <img src="Brand/Logos/Riddle Logo OneColor RED.png" alt="Riddle Brothers Roofing & Construction" />
+        </a>
+
+        <nav class="nav-links">
+          <a href="/">Home</a>
+          <a href="/about">About</a>
+          <a href="/services">Services</a>
+          <a href="/contact">Contact Us</a>
+          <a href="/careers">Join Our Team</a>
+          <a href="/blog">Blog</a>
+        </nav>
+
+        <div class="nav-right">
+          <a href="tel:9728846940" class="nav-phone">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.4 6.46 19.86 19.86 0 01.39 2.78 2 2 0 012.36.59h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8a16 16 0 006.07 6.07l.77-.77a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+            (972) 884-6940
+          </a>
+          <a href="/contact" class="btn btn-red">Schedule Free Inspection</a>
+          <button class="nav-burger" id="burger" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/services">Services</a>
+      <a href="/contact">Contact Us</a>
+      <a href="/careers">Join Our Team</a>
+      <a href="/blog">Blog</a>
+      <a href="/contact" class="btn btn-red">(972) 884-6940 — Schedule Inspection</a>
+    </nav>
+  </header>
+
+
+  <!-- =========================================================
+       HERO
+  ========================================================= -->
+  <section class="hero">
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="wrap">
+      <div class="hero-content">
+
+        <div class="hero-pill">
+          <span class="hero-pill-dot"></span>
+          Rowlett &amp; Rockwall · Serving DFW Since 2013
+        </div>
+
+        <h1 class="hero-title">
+          Your roof has one job.<br>
+          <em>We make sure it does it.</em>
+        </h1>
+
+        <p class="hero-sub">
+          Riddle Brothers has been protecting homes across Rowlett, Rockwall, and greater DFW since 2013.
+          We'll give you a straight answer about what your roof needs — and just as importantly, what it doesn't.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="/contact" class="btn btn-red btn-lg">Schedule Free Inspection</a>
+          <a href="/services" class="btn btn-outline-white btn-lg">View Our Services</a>
+        </div>
+
+        <div class="hero-proof">
+          <div class="stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <span class="hero-proof-text">4.9 Stars</span>
+          <div class="hero-proof-sep"></div>
+          <span class="hero-proof-text">310+ Google Reviews</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       STATS BAR
+  ========================================================= -->
+  <section class="stats-bar">
+    <div class="wrap">
+      <div class="stats-grid" id="stats-grid">
+
+        <div class="stat-item">
+          <div class="stat-num" data-count="500" data-suffix="+">500<span class="suf">+</span></div>
+          <div class="stat-label">Projects Completed</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-count="98" data-suffix="%">98<span class="suf">%</span></div>
+          <div class="stat-label">Client Satisfaction</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">24<span class="suf">/7</span></div>
+          <div class="stat-label">Support Available</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-count="15" data-suffix="+">15<span class="suf">+</span></div>
+          <div class="stat-label">Years in Business</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       DIFFERENTIATOR — "We'll Tell You If You're Fine"
+  ========================================================= -->
+  <section class="diff">
+    <div class="wrap">
+      <div class="diff-inner">
+
+        <div class="diff-text">
+          <span class="eyebrow">Our Approach</span>
+          <h2 class="display-title diff-title">
+            Every storm chaser in DFW wants to sell you a roof. We're the ones who'll tell you if yours came through fine.
+          </h2>
+          <p class="diff-body">
+            310 Google reviews. 4.9 stars. And some of the best ones are from homeowners we told to hold off.
+            That's not a sales tactic — that's just how we operate. When you call Riddle Brothers, you get
+            a straight answer from someone who actually lives in this community.
+          </p>
+          <ul class="diff-features">
+            <li class="diff-feat">
+              <span class="diff-feat-dot">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              We inspect first and recommend second — never the other way around
+            </li>
+            <li class="diff-feat">
+              <span class="diff-feat-dot">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              Your rep is your neighbor — not a rotation of strangers after every storm
+            </li>
+            <li class="diff-feat">
+              <span class="diff-feat-dot">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              Insurance documentation handled start to finish, no guesswork left behind
+            </li>
+          </ul>
+          <a href="/about" class="btn btn-outline-teal">Meet the Brothers</a>
+        </div>
+
+        <div class="diff-photo-wrap">
+          <img src="Photography/Staff Photos/RiddleTeamPhotos-Brothers-1.jpg" alt="Zack, John, and Hayden Riddle — the owners of Riddle Brothers" />
+          <div class="diff-badge">
+            <div class="diff-badge-icon">
+              <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <div>
+              <div class="diff-badge-label">Owner-Operated</div>
+              <div class="diff-badge-sub">Zack, John &amp; Hayden on every job</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       ESTIMATE PLACEHOLDER — AI Roof Estimate Tool
+  ========================================================= -->
+  <section class="estimate">
+    <div class="wrap">
+      <div class="estimate-inner">
+
+        <div class="estimate-text">
+          <span class="eyebrow">Coming Soon</span>
+          <h2 class="display-title estimate-title">Instant Estimate for Your Roof</h2>
+          <p class="estimate-body">
+            Know your number before you make the call. We're building a roof estimator that
+            gives you a real ballpark in under two minutes — no sales call required upfront.
+          </p>
+          <div class="estimate-perks">
+            <span class="estimate-perk">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              No obligation
+            </span>
+            <span class="estimate-perk">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              Under 2 minutes
+            </span>
+            <span class="estimate-perk">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              DFW-specific pricing
+            </span>
+          </div>
+          <a href="/contact" class="btn btn-red">Schedule a Free Inspection Instead</a>
+        </div>
+
+        <div class="estimate-card">
+          <div class="estimate-card-top">
+            <div class="estimate-card-badge">
+              Roof Estimator
+              <span class="cs-pill">Coming Soon</span>
+            </div>
+            <div class="estimate-card-title">Get Your Estimate</div>
+            <div class="estimate-card-sub">Answer 4 quick questions. Get a real number.</div>
+          </div>
+          <div class="estimate-form-mock">
+            <div class="mock-field">Enter your address…</div>
+            <div class="mock-field">Roof type (shingle, metal, flat…)</div>
+            <div class="mock-field">Approximate home size</div>
+            <div class="mock-field">Type of damage or service needed</div>
+            <div class="mock-btn">Get My Estimate →</div>
+            <div class="estimate-coming-badge">🔧 In Development</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       SERVICES
+  ========================================================= -->
+  <section class="services">
+    <div class="wrap">
+
+      <div class="services-header">
+        <div>
+          <span class="eyebrow">What We Handle</span>
+          <h2 class="display-title services-title">One crew. One standard. Every trade.</h2>
+        </div>
+        <p class="services-sub">
+          Storm damage rarely stops at the shingles. We handle everything under one roof so you're not coordinating three different contractors.
+        </p>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- Residential Roofing -->
+        <div class="svc-card">
+          <div class="svc-card-img">
+            <img src="Photography/Finished Roofs/Finished House.JPG" alt="Residential roofing in Rowlett TX" />
+          </div>
+          <div class="svc-card-body">
+            <div class="svc-card-title">Residential Roofing</div>
+            <p class="svc-card-desc">Your roof has one job. We make sure it does it — with impact-resistant shingles, proper ventilation, correct flashing, and high-grade materials built for North Texas weather.</p>
+            <a href="/services/residential-roofing" class="svc-card-link">
+              Learn More
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Commercial Roofing -->
+        <div class="svc-card">
+          <div class="svc-card-img">
+            <img src="Photography/Finished Roofs/Aerial at Angle House2.JPG" alt="Commercial roofing DFW" />
+          </div>
+          <div class="svc-card-body">
+            <div class="svc-card-title">Commercial Roofing</div>
+            <p class="svc-card-desc">Your business can't afford a roof that can't keep up. TPO, modified bitumen, leak detection, and maintenance — built around your schedule, not ours.</p>
+            <a href="/services/commercial-roofing" class="svc-card-link">
+              Learn More
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Patios -->
+        <div class="svc-card">
+          <div class="svc-card-img">
+            <img src="Photography/Finished Construction Projects/Riddle Brothers Patio Construction.JPG" alt="Custom patio covers Rowlett TX" />
+          </div>
+          <div class="svc-card-body">
+            <div class="svc-card-title">Patios &amp; Outdoor Covers</div>
+            <p class="svc-card-desc">Custom cedar and aluminum covers, pergolas, and arbors designed to match what's already there — so it looks like it was always part of the plan.</p>
+            <a href="/services/patios" class="svc-card-link">
+              Learn More
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Gutter Repair -->
+        <div class="svc-card">
+          <div class="svc-card-img">
+            <img src="Photography/Finished Roofs/InProgress 1.JPG" alt="Gutter repair North Texas" />
+          </div>
+          <div class="svc-card-body">
+            <div class="svc-card-title">Gutter Repair</div>
+            <p class="svc-card-desc">Bad gutters are a foundation problem waiting to happen. We diagnose and repair leaks, loose sections, and misaligned downspouts before the damage works its way down.</p>
+            <a href="/services/gutter-repair" class="svc-card-link">
+              Learn More
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Flooring -->
+        <div class="svc-card">
+          <div class="svc-card-img">
+            <img src="Photography/Finished Roofs/InProgress Finished.JPG" alt="Flooring restoration DFW" />
+          </div>
+          <div class="svc-card-body">
+            <div class="svc-card-title">Flooring</div>
+            <p class="svc-card-desc">Water doesn't stop at the ceiling. Our flooring crews handle hardwood, LVP, tile, and storm restoration with the same standard as every other trade — start to finish.</p>
+            <a href="/services/flooring" class="svc-card-link">
+              Learn More
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- 6th card — CTA -->
+        <div class="svc-card svc-card-cta">
+          <div class="svc-cta-label">All Services</div>
+          <div class="svc-cta-title">Not sure what you need?</div>
+          <a href="/contact" class="btn btn-red">Get a Free Inspection</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       PROMISE — 3 Pillars
+  ========================================================= -->
+  <section class="promise">
+    <div class="wrap">
+
+      <div class="promise-hdr">
+        <span class="eyebrow light">Why Riddle Brothers</span>
+        <h2 class="display-title on-dark promise-title">
+          Three things that separate us<br>from every other contractor in DFW.
+        </h2>
+      </div>
+
+      <div class="promise-grid">
+
+        <div class="promise-item">
+          <div class="promise-num">01</div>
+          <div class="promise-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <div class="promise-item-title">We'll tell you the truth.</div>
+          <p class="promise-item-body">
+            If your roof doesn't need work, we'll say so. That's earned us more long-term customers than any sale ever has — and it's why people come back for their second, third, and fourth projects.
+          </p>
+        </div>
+
+        <div class="promise-item">
+          <div class="promise-num">02</div>
+          <div class="promise-icon">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <div class="promise-item-title">We speak insurance.</div>
+          <p class="promise-item-body">
+            From the first call to the final payout, we manage the claim. No confusing paperwork, no lowball settlements left on the table, no damage the adjuster missed going undocumented.
+          </p>
+        </div>
+
+        <div class="promise-item">
+          <div class="promise-num">03</div>
+          <div class="promise-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div class="promise-item-title">One crew. Every trade.</div>
+          <p class="promise-item-body">
+            Storm damage doesn't stop at the shingles. We handle roofing, gutters, patios, and interior repairs under one crew with one standard — no subcontractor roulette, no dropped balls between trades.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       REVIEWS
+  ========================================================= -->
+  <section class="reviews">
+    <div class="wrap">
+
+      <div class="reviews-hdr">
+        <span class="eyebrow" style="justify-content:center;">What Your Neighbors Are Saying</span>
+        <h2 class="display-title reviews-title">They'll tell you better than we will.</h2>
+      </div>
+
+      <div class="reviews-rating">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <span class="reviews-meta">4.9 Stars &nbsp;<span>· 310+ Google Reviews</span></span>
+      </div>
+
+      <div class="reviews-grid">
+
+        <!-- Review 1 — "We told them the roof was fine" story -->
+        <div class="review-card">
+          <div class="stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div class="review-quote-mark">"</div>
+          <p class="review-text">
+            Tony came out after the storm and told me my roof was fine. He didn't try to sell me a single thing.
+            Two years later when it actually needed replacing, there was only one call I was going to make.
+          </p>
+          <div class="review-footer">
+            <div>
+              <div class="review-author-name">Bonnie T.</div>
+              <div class="review-author-loc">Rowlett, TX</div>
+            </div>
+            <div class="stars">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 — Insurance fight story -->
+        <div class="review-card">
+          <div class="stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div class="review-quote-mark">"</div>
+          <p class="review-text">
+            State Farm's own adjuster missed half the damage. Tony documented everything, fought for us,
+            and got us a full replacement we didn't even know we qualified for. He did the job I thought
+            my insurance company was supposed to do.
+          </p>
+          <div class="review-footer">
+            <div>
+              <div class="review-author-name">Brandon F.</div>
+              <div class="review-author-loc">Rockwall, TX</div>
+            </div>
+            <div class="stars">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 — Repeat customer -->
+        <div class="review-card">
+          <div class="stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div class="review-quote-mark">"</div>
+          <p class="review-text">
+            Four projects in and I'm still finding new reasons to be impressed. The owner showed up to check
+            the work personally. I didn't even know that was still something contractors did anymore.
+          </p>
+          <div class="review-footer">
+            <div>
+              <div class="review-author-name">Desiree B.</div>
+              <div class="review-author-loc">Rowlett, TX</div>
+            </div>
+            <div class="stars">
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="reviews-bottom">
+        <a href="https://g.co/kgs/riddle-brothers-roofing" target="_blank" rel="noopener" class="reviews-google-link">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+          Read all 310+ reviews on Google
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       COMMUNITY — Sponsorships & Memberships
+  ========================================================= -->
+  <section class="community">
+    <div class="wrap">
+
+      <div class="community-hdr">
+        <span class="eyebrow" style="justify-content:center;">Rowlett-Rooted Since 2013</span>
+        <h2 class="display-title community-title">Proud to be part of this community.</h2>
+        <p class="community-sub">
+          We don't just work in North Texas — we live here. We sponsor the teams, schools, and events
+          that make this area home.
+        </p>
+      </div>
+
+      <div class="community-divider">Community Sponsors</div>
+      <div class="community-logos">
+        <img class="community-logo" src="Local Sponsorship Logos/PNG RPM CRANDALL RED BLK LOGO (1).png" alt="RPM Speedway Crandall" />
+        <img class="community-logo" src="Local Sponsorship Logos/Rockwall Heath High School Football Logo.jpeg" alt="Rockwall Heath Hawk Football" />
+        <img class="community-logo" src="Local Sponsorship Logos/Rockwall High School Football.png" alt="Rockwall Yellow Jackets Football" />
+        <img class="community-logo" src="Local Sponsorship Logos/Rowlett High School Football Eagles.png" alt="Rowlett Eagles Football" />
+        <img class="community-logo" src="Local Sponsorship Logos/Rockwall Heath Cheer.png" alt="Rockwall Heath Cheer" />
+        <img class="community-logo" src="Local Sponsorship Logos/Reinhardt Elementar School Logo.png" alt="Reinhardt Elementary School" />
+        <img class="community-logo" src="Local Sponsorship Logos/Boo on Ballard Logo.png" alt="Boo on Ballard" />
+      </div>
+
+      <div class="community-divider">Industry Memberships &amp; Certifications</div>
+      <div class="badges-row">
+        <img class="badge-img" src="Members of Badges and Logos/Better Business Bureau A Plus Rating.webp" alt="BBB A+ Rating" />
+        <img class="badge-img" src="Members of Badges and Logos/Owens Corning Preferred Contractor.png" alt="Owens Corning Preferred Contractor" />
+        <img class="badge-img" src="Members of Badges and Logos/Malarkey Roofing Products Emerald Pro Contractor.webp" alt="Malarkey Emerald Pro Contractor" />
+        <img class="badge-img" src="Members of Badges and Logos/North Texas Roofing Contractors Association Logo.jpg" alt="NTRCA Member" />
+        <img class="badge-img" src="Members of Badges and Logos/Roofing Contractors Association of Texas.jpg" alt="RCAT Member" />
+        <img class="badge-img" src="Members of Badges and Logos/Rockwall Chamber of Commerce.png" alt="Rockwall Chamber of Commerce" />
+        <img class="badge-img" src="Members of Badges and Logos/Rowlett Chamber of Commerce.webp" alt="Rowlett Chamber of Commerce" />
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       PROJECT SPOTLIGHT
+  ========================================================= -->
+  <section class="spotlight">
+    <div class="wrap">
+
+      <div style="margin-bottom:44px;">
+        <span class="eyebrow">Project Spotlight</span>
+        <h2 class="display-title" style="font-size:clamp(28px,3vw,42px); max-width:480px;">
+          From storm damage to showroom-ready. Here's what start to finish actually looks like.
+        </h2>
+      </div>
+
+      <div class="spotlight-inner">
+
+        <div class="spotlight-photo-wrap">
+          <img src="Photography/Finished Roofs/Aerial at Angle.JPG" alt="Finished roof replacement project" />
+          <span class="spotlight-photo-label">Completed · Rowlett, TX</span>
+        </div>
+
+        <div class="spotlight-steps">
+          <div class="spotlight-step">
+            <div class="spotlight-step-tag">The Challenge</div>
+            <div class="spotlight-step-title">Qualifying damage sitting unaddressed for almost a year</div>
+            <p class="spotlight-step-body">
+              A Rowlett homeowner had storm damage from the previous season. Their claim had stalled and
+              two other contractors had already given them conflicting assessments.
+            </p>
+          </div>
+          <div class="spotlight-step">
+            <div class="spotlight-step-tag">The Solution</div>
+            <div class="spotlight-step-title">Full documentation, direct insurance coordination, zero handoffs</div>
+            <p class="spotlight-step-body">
+              We documented the full scope — including damage the original adjuster had missed — worked
+              directly with the insurance company, and handled everything from shingle selection to
+              being on-site on build day to make sure it was done right.
+            </p>
+          </div>
+          <div class="spotlight-step">
+            <div class="spotlight-step-tag">The Result</div>
+            <div class="spotlight-step-title">Full replacement. Upgraded shingle. Lower insurance premium.</div>
+            <p class="spotlight-step-body">
+              Complete roof replacement with an upgrade to Class III hail-resistant shingles — which
+              qualified the homeowner for a lower insurance rate going forward. Total out-of-pocket:
+              deductible only.
+            </p>
+          </div>
+          <div style="padding-top:28px;">
+            <a href="/contact" class="btn btn-red">Get a Free Inspection</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       FINAL CTA
+  ========================================================= -->
+  <section class="final-cta">
+    <div class="final-cta-truck"></div>
+    <div class="wrap">
+      <div class="final-cta-inner">
+        <h2 class="display-title on-dark final-cta-title">
+          Your roof deserves a second opinion.
+        </h2>
+        <p class="final-cta-sub">
+          We've been doing this since 2013 in your backyard. The inspection is free.
+          The answer is always straight.
+        </p>
+        <div class="final-cta-btns">
+          <a href="/contact" class="btn btn-red btn-lg">Get Your Free Inspection</a>
+          <a href="/services" class="btn btn-outline-white btn-lg">Browse Services</a>
+        </div>
+        <div class="final-cta-phone">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.4 6.46 19.86 19.86 0 01.39 2.78 2 2 0 012.36.59h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8a16 16 0 006.07 6.07l.77-.77a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          Or call us directly: <a href="tel:9728846940" style="color:rgba(255,255,255,.85); margin-left:4px;">(972) 884-6940</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================= -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+
+        <div>
+          <img class="footer-logo" src="Brand/Logos/Riddle Logo OneColor RED.png" alt="Riddle Brothers Roofing & Construction" />
+          <p class="footer-desc">
+            Family-owned and operated out of Rowlett, TX since 2013. Three brothers. One standard.
+            Every job, done right the first time.
+          </p>
+          <div class="footer-social">
+            <!-- Facebook -->
+            <a href="#" aria-label="Facebook">
+              <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+            <!-- Instagram -->
+            <a href="#" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <!-- Google -->
+            <a href="#" aria-label="Google Reviews">
+              <svg viewBox="0 0 24 24"><path d="M12 11h8.533c.044.385.067.78.067 1.184C20.6 17.174 17.047 21 12 21A9 9 0 1112 3c2.395 0 4.565.939 6.179 2.472L15.98 7.62A5.8 5.8 0 0012 6.2 5.8 5.8 0 006.2 12a5.8 5.8 0 005.8 5.8c2.861 0 5.02-1.752 5.636-4.2H12V11z" fill="rgba(255,255,255,.65)"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">Company</div>
+          <ul>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/about#team">Meet the Team</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/careers">Join Our Team</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">Services</div>
+          <ul>
+            <li><a href="/services/residential-roofing">Residential Roofing</a></li>
+            <li><a href="/services/commercial-roofing">Commercial Roofing</a></li>
+            <li><a href="/services/patios">Patios &amp; Covers</a></li>
+            <li><a href="/services/gutter-repair">Gutter Repair</a></li>
+            <li><a href="/services/flooring">Flooring</a></li>
+            <li><a href="/services">All Services →</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">Contact Us</div>
+          <div class="footer-contact-row">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.4 6.46 19.86 19.86 0 01.39 2.78 2 2 0 012.36.59h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8a16 16 0 006.07 6.07l.77-.77a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            <a href="tel:9728846940" style="color:rgba(255,255,255,.55);">(972) 884-6940</a>
+          </div>
+          <div class="footer-contact-row">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>info@riddlebrothersroofing.com</span>
+          </div>
+          <div class="footer-contact-row" style="margin-top:6px;">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Rowlett, TX · Serving DFW &amp; 90-mile radius</span>
+          </div>
+          <div style="margin-top:18px;">
+            <div class="footer-col-title" style="margin-bottom:10px;">Areas Served</div>
+            <p style="font-size:12.5px; color:rgba(255,255,255,.45); line-height:1.8;">
+              Rowlett · Rockwall · Garland · Wylie · Sachse · Mesquite · Allen · McKinney · Plano · Dallas
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2025 Riddle Brothers Roofing &amp; Construction. All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- =========================================================
+       JAVASCRIPT
+  ========================================================= -->
+  <script>
+    // --- Sticky nav shadow ---
+    const nav = document.getElementById('site-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // --- Hero BG zoom-in on load ---
+    const heroBg = document.getElementById('hero-bg');
+    if (heroBg) setTimeout(() => heroBg.classList.add('loaded'), 80);
+
+    // --- Mobile menu ---
+    document.getElementById('burger').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('open');
+    });
+
+    // --- Stats counter animation (triggers on first scroll into view) ---
+    function runCounter(el, target, suffix) {
+      const dur = 1600;
+      const t0 = performance.now();
+      (function tick(now) {
+        const p = Math.min((now - t0) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.innerHTML = Math.floor(eased * target) + '<span class="suf">' + suffix + '</span>';
+        if (p < 1) requestAnimationFrame(tick);
+        else el.innerHTML = target + '<span class="suf">' + suffix + '</span>';
+      })(t0);
+    }
+
+    const statsSection = document.getElementById('stats-grid');
+    if (statsSection && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting) {
+          statsSection.querySelectorAll('.stat-num[data-count]').forEach(el => {
+            runCounter(el, parseInt(el.dataset.count), el.dataset.suffix || '');
+          });
+          io.disconnect();
+        }
+      }, { threshold: 0.5 });
+      io.observe(statsSection);
+    }
+  </script>
+
+</body>
+</html>
